@@ -8,12 +8,7 @@ class Penjualan extends Model
 {
     protected $table = 'penjualan';
 
-    protected $fillable = [
-        'user_id',
-        'tanggal_penjualan',
-        'total_harga',
-        'metode_pembayaran',
-    ];
+    protected $fillable = ['user_id', 'tanggal_penjualan', 'total_harga', 'catatan'];
 
     public function user()
     {

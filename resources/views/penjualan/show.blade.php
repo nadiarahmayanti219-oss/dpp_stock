@@ -3,25 +3,25 @@
 @section('isi')
     <h3>Rincian Penjualan</h3>
     <p>Tanggal: {{ $penjualan->tanggal_penjualan }}</p>
-    <p>Pembayaran: {{ $penjualan->metode_pembayaran }}</p>
+    <p>Catatan: {{ $penjualan->catatan }}</p>
 
     <table>
         <tr>
             <th>Produk</th>
             <th>Jumlah</th>
-            <th>Harga Satuan</th>
+            <th>Harga</th>
             <th>Subtotal</th>
         </tr>
         @foreach ($penjualan->detailPenjualan as $d)
         <tr>
             <td>{{ $d->produk->nama_produk }}</td>
-            <td>{{ $d->jumlah }}</td>
+            <td>{{ $d->jumlah + 0 }}</td>
             <td>Rp{{ number_format($d->harga_satuan, 0, ',', '.') }}</td>
             <td>Rp{{ number_format($d->subtotal, 0, ',', '.') }}</td>
         </tr>
         @endforeach
         <tr>
-            <th colspan="3">Total</th>
+            <th colspan="3">Total Nilai</th>
             <th>Rp{{ number_format($penjualan->total_harga, 0, ',', '.') }}</th>
         </tr>
     </table>
