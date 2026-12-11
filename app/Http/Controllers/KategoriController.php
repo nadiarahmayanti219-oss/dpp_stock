@@ -29,7 +29,7 @@ class KategoriController extends Controller
         ]);
 
         return redirect()->route('kategori.index')
-            ->with('success', 'Kategori berhasil ditambahkan.');
+            ->with('sukses', 'Kategori berhasil ditambahkan.');
     }
 
     public function edit(Kategori $kategori)
@@ -48,14 +48,20 @@ class KategoriController extends Controller
         ]);
 
         return redirect()->route('kategori.index')
-            ->with('success', 'Kategori berhasil diperbarui.');
+            ->with('sukses', 'Kategori berhasil diperbarui.');
     }
 
-    public function destroy(Kategori $kategori)
+    public function destroy($id)
     {
+        $kategori = Kategori::findOrFail($id);
+
+        // tolak kalau masih ada produknya
+        if ($kategori->produk->count() > 0) {
+            return redirect('/kategori')->with('sukses', 'Kategori tidak bisa dihapus karena masih dipakai produk');
+        }
+
         $kategori->delete();
 
-        return redirect()->route('kategori.index')
-            ->with('success', 'Kategori berhasil dihapus.');
+        return redirect('/kategori')->with('sukses', 'Kategori berhasil dihapus');
     }
 }

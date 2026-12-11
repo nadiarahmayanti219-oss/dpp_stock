@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\BahanBaku;
 use Illuminate\Http\Request;
+use App\Models\DetailPembelian;
+use App\Models\PemakaianBahan;
 
 class BahanBakuController extends Controller
 {
@@ -65,8 +67,16 @@ class BahanBakuController extends Controller
     }
 
     // menghapus data
-    public function destroy($id)
+       public function destroy($id)
     {
+        // cek apakah bahan sudah pernah dibeli atau dipakai
+        $dibeli = DetailPembelian::where('bahan_baku_id', $id)->count();
+        $dipakai = PemakaianBahan::where('bahan_baku_id', $id)->count();
+
+        if ($dibeli > 0 || $dipakai > 0) {
+            return redirect('/bahan-baku')->with('sukses', 'Bahan tidak bisa dihapus karena sudah ada riwayat pembelian atau pemakaian');
+        }
+
         $bahan = BahanBaku::findOrFail($id);
         $bahan->delete();
 

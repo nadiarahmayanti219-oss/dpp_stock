@@ -8,12 +8,7 @@ class Produksi extends Model
 {
     protected $table = 'produksi';
 
-    protected $fillable = ['produk_id', 'jumlah', 'tanggal_produksi'];
-
-    public function produk()
-    {
-        return $this->belongsTo(Produk::class);
-    }
+    protected $fillable = ['user_id', 'tanggal_produksi', 'catatan'];
 
     public function detailProduksi()
     {

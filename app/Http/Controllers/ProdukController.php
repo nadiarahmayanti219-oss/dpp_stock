@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Produk;
 use App\Models\Kategori;
 use Illuminate\Http\Request;
+use App\Models\DetailPenjualan;
+use App\Models\DetailProduksi;
 
 class ProdukController extends Controller
 {
@@ -78,8 +80,16 @@ class ProdukController extends Controller
     }
 
     // menghapus data
-    public function destroy($id)
+      public function destroy($id)
     {
+        // cek apakah produk sudah pernah dijual atau diproduksi
+        $dijual = DetailPenjualan::where('produk_id', $id)->count();
+        $diproduksi = DetailProduksi::where('produk_id', $id)->count();
+
+        if ($dijual > 0 || $diproduksi > 0) {
+            return redirect('/produk')->with('sukses', 'Produk tidak bisa dihapus karena sudah ada riwayatnya. Ubah statusnya jadi Nonaktif');
+        }
+
         $produk = Produk::findOrFail($id);
         $produk->delete();
 
