@@ -8,7 +8,7 @@ class Checkout extends Model
 {
     protected $table = 'checkout';
 
-    protected $fillable = ['user_id', 'nama_pelanggan', 'total_harga', 'status'];
+    protected $fillable = ['user_id', 'tanggal_checkout', 'catatan'];
 
     public function user()
     {
